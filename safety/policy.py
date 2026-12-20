@@ -28,7 +28,7 @@ def authorize(action: str, context: dict | None = None) -> dict:
     if action in BLOCKED_ACTIONS:
         return {"allowed": False, "reason": "consequential spacecraft execution is outside reference-system authority"}
 
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {"allowed": False, "reason": "missing required mission review", "missing": missing}
 
